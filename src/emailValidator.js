@@ -6,7 +6,7 @@ const LOCAL_ALLOWED = /^[A-Za-z0-9._%+-]+$/;
 const LABEL_ALLOWED = /^[A-Za-z0-9-]+$/;
 const TLD_ALLOWED = /^[A-Za-z]{2,}$/;
 
-function isValidEmail(email) {
+export function isValidEmail(email) {
     if (typeof email !== 'string') {
         throw new TypeError('email mush be a string');
     }
@@ -36,5 +36,3 @@ function isValidEmail(email) {
 
     return true;
 }
-
-module.exports = { isValidEmail };

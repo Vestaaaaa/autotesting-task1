@@ -1,5 +1,5 @@
-const { expect } = require('chai');
-const { isValidEmail } = require('../src/emailValidator.js');
+import { expect } from 'chai';
+import { isValidEmail } from '../src/emailValidator.js';
 
 describe('isValidEmail', () => {
     //--smoke tests--
