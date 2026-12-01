@@ -113,7 +113,7 @@ assertions from a dataset.
 
 ## Installation and running
 
-Requires Node.js (version 16+).
+Requires Node.js 24 or later.
 
 ```bash
 # install dependencies
@@ -121,18 +121,108 @@ npm install
 
 # run the test suite
 npm test
+
+# check code quality
+npm run lint
+
+# generate coverage reports
+npm run coverage
+
+# validate coverage thresholds
+npm run coverage:check
 ```
+
+## Tooling and Configuration
+
+In addition to the source code and unit tests, the project is equipped with
+a full local development and CI toolchain: Babel, ESLint, coverage reporting,
+Git hooks and a GitLab CI/CD pipeline.
+
+### Babel and ES Modules
+
+Configured Babel using `@babel/core`, `@babel/register`, and `@babel/preset-env`.
+
+Converted the project to use ES Modules with `import` and `export` syntax.
+Mocha uses Babel register to execute the tests.
+
+### Testing Framework
+
+Used Mocha and Chai for unit testing.
+
+Mochawesome is configured as the HTML test reporter.
+
+### ESLint
+
+Configured ESLint using the Flat Config format.
+
+Added Node.js and Mocha global variables and configured linting scripts.
+
+### Code Coverage
+
+Integrated c8 to measure code coverage.
+
+Minimum coverage thresholds are set to 80% for lines, functions, and branches.
+
+Current coverage results:
+
+| Metric     | Coverage |
+| ---------- | -------: |
+| Statements |     100% |
+| Branches   |   90.62% |
+| Functions  |     100% |
+| Lines      |     100% |
+
+### Husky Git Hooks
+
+Configured Husky with a pre-commit hook.
+
+Before each commit, the following commands are executed:
+
+- `npm run lint`
+- `npm run test`
+
+### GitLab CI/CD
+
+Configured `.gitlab-ci.yml` with two stages:
+
+- **Lint:** installs dependencies and runs ESLint.
+- **Test:** installs dependencies, executes tests, and checks code coverage.
+
+### Available Scripts
+
+| Command                  | Description                               |
+| ------------------------ | ----------------------------------------- |
+| `npm test`               | Runs unit tests                           |
+| `npm run lint`           | Checks code quality                       |
+| `npm run lint:fix`       | Automatically fixes ESLint issues         |
+| `npm run coverage`       | Runs tests and generates coverage reports |
+| `npm run coverage:check` | Checks minimum coverage thresholds        |
+
+### Technologies
+
+Node.js, JavaScript, Babel, ES Modules, Mocha, Chai, Mochawesome, ESLint, c8, Husky, GitLab CI/CD.
 
 ## Project structure
 
-```text
+```
 autotesting-task1/
+├── .husky/
+│   └── pre-commit
+├── coverage/
+├── mochawesome-report/
 ├── src/
-│   └── emailValidator.js         # implementation of isValidEmail
+│   └── emailValidator.js
 ├── test/
-│   └── emailValidator.test.js    # unit tests (Mocha + Chai)
+│   └── emailValidator.test.js
+├── .gitignore
+├── .gitlab-ci.yml
+├── babel.config.js
+├── eslint.config.mjs
 ├── package.json
 ├── package-lock.json
-├── .gitignore
 └── README.md
+
+Generated locally (not committed):
+├── coverage/
+└── mochawesome-report/
 ```
